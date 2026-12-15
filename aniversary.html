@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ani-versary</title>
+  <style>
+    body {
+      margin: 0;
+      background: #211e1b;
+      font-family: Impact, "Arial Narrow", sans-serif;
+    }
+
+    main {
+      position: relative;
+      height: 100svh;
+      min-height: 820px;
+      overflow: hidden;
+    }
+
+    .presenter {
+      position: absolute;
+      z-index: 1;
+      top: clamp(18px, 2.9svh, 32px);
+      width: 100%;
+      margin: 0;
+      text-align: center;
+      color: #fff3df;
+      font-size: clamp(40px, 7vmin, 76px);
+      line-height: 1;
+      text-shadow: 0 1px 4px #211912;
+    }
+
+    .photo {
+      position: absolute;
+      left: 50%;
+      top: 38%;
+      transform: translate(-50%, -38%);
+      width: clamp(max(750px, 75svh), 100vw, 92svh);
+      aspect-ratio: 3 / 4;
+      background: url("ani_rood.jpg") center / cover;
+      container-type: inline-size;
+      color: #211912;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+    }
+
+    h1 svg {
+      display: block;
+      width: 100%;
+      fill: currentColor;
+      font-size: 40px;
+    }
+
+    .shirt {
+      position: absolute;
+      left: 52%;
+      margin: 0;
+      width: 16%;
+      transform: translate(-50%, -50%) rotate(-3deg);
+      line-height: 1;
+    }
+
+    .subtitle {
+      top: 45.7%;
+      width: 14%;
+      font-size: 3.2cqw;
+      text-wrap: balance;
+    }
+
+    .details {
+      top: 54.5%;
+      font-family: Arial, sans-serif;
+      font-size: 2cqw;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .details a {
+      display: inline-block;
+      min-height: 24px;
+      padding-inline: 0.4em;
+    }
+
+    .theme {
+      top: 67.3%;
+      color: #fff3df;
+      font-size: 2.6cqw;
+    }
+
+    .theme strong {
+      font-size: 1.45em;
+    }
+
+    .example {
+      display: block;
+      margin-top: 0.55em;
+      font: bold 1.7cqw/1.15 Arial, sans-serif;
+      text-wrap: balance;
+    }
+
+    .punchline {
+      position: absolute;
+      left: 54.7%;
+      top: 77%;
+      transform: translate(-50%, -50%);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.15em;
+      width: 20%;
+      margin: 0;
+      color: #fff3df;
+      font-size: 2.25cqw;
+      text-align: left;
+    }
+
+    .punchline span:first-child {
+      text-align: right;
+      transform: translateY(-0.5em);
+    }
+
+    .punchline span:last-child {
+      transform: translateY(0.5em);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="presenter">3591 presents...</p>
+    <div class="photo">
+      <h1>
+        <svg viewBox="0 0 540 285" role="img" aria-label="ani-versary">
+          <defs>
+            <path id="hood" d="M190 259 C196 221 222 168 251 154 C271 141 285 145 299 164 C321 196 320 229 351 264"/>
+          </defs>
+          <text text-anchor="middle"><textPath href="#hood" startOffset="50%" textLength="235" lengthAdjust="spacingAndGlyphs">ani-versary</textPath></text>
+        </svg>
+      </h1>
+      <p class="shirt subtitle">ani's birthday bender</p>
+      <p class="shirt details">
+        <time datetime="2026-12-18">dec 18 2026</time><br>
+        3591 basement<br>
+        <a href="aniversary/full-deets.html">full deets</a>
+      </p>
+      <p class="shirt theme">
+        dress up as<br>your favorite<br><strong>ani pun!!</strong>
+        <small class="example">(what is aniruddh when he goes to the bathroom?)</small>
+      </p>
+      <p class="punchline"><span>ani-</span><span>pood!!</span></p>
+    </div>
+  </main>
+</body>
+</html>
