@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#180c19">
   <title>more details · glow to bed</title>
+  <script>
+    if (Element.prototype.animate && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      document.documentElement.classList.add('waiting');
+    }
+  </script>
   <style>
     :root {
       color-scheme: dark;
@@ -60,7 +65,7 @@
     .note { width: 100%; }
 
     @media (prefers-reduced-motion: no-preference) {
-      .waiting .details { opacity: 0; }
+      .waiting .details, .waiting .heart { opacity: 0; }
     }
   </style>
 </head>
@@ -84,21 +89,24 @@
   </main>
   <script>
     const poster = document.querySelector('.poster');
+    const root = document.documentElement;
     const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 
     async function revealDetails() {
-      if (!motion.matches || !Element.prototype.animate) return;
+      if (!motion.matches || !root.classList.contains('waiting')) {
+        root.classList.remove('waiting');
+        return;
+      }
       const animations = [];
       let skipped = false;
 
       function finish() {
         skipped = true;
-        poster.classList.remove('waiting');
+        root.classList.remove('waiting');
         animations.forEach(animation => animation.cancel());
         motion.removeEventListener('change', finish);
       }
 
-      poster.classList.add('waiting');
       motion.addEventListener('change', finish);
       const loadTimeout = setTimeout(finish, 6500);
       try {
@@ -106,7 +114,6 @@
         clearTimeout(loadTimeout);
         if (skipped) return;
 
-        // Start the pause once the drawing can actually be seen.
         let delay = 750;
         animations.push(poster.querySelector('.details').animate([{ opacity: 0 }, { opacity: 1 }], {
           delay, duration: 260, fill: 'backwards'
@@ -122,7 +129,13 @@
           delay += duration + 95;
         }
 
-        poster.classList.remove('waiting');
+        animations.push(poster.querySelector('.heart').animate([
+          { opacity: 0, transform: 'scale(.86)' },
+          { opacity: 1, transform: 'scale(1.035)', offset: .7 },
+          { opacity: 1, transform: 'scale(1)' }
+        ], { delay, duration: 290, easing: 'ease-out', fill: 'backwards' }));
+
+        root.classList.remove('waiting');
         await Promise.all(animations.map(animation => animation.finished));
       } catch {
         // The complete details remain readable if a scan or animation fails.
@@ -133,11 +146,7 @@
     }
 
     if (document.hidden) {
-      if (motion.matches && Element.prototype.animate) poster.classList.add('waiting');
-      document.addEventListener('visibilitychange', () => {
-        poster.classList.remove('waiting');
-        revealDetails();
-      }, { once: true });
+      document.addEventListener('visibilitychange', revealDetails, { once: true });
     } else {
       revealDetails();
     }
