@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#180c19">
+  <title>more details · glow to bed</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      background: #180c19;
+      color: #f4eafa;
+    }
+
+    body { margin: 0; }
+
+    main {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      min-height: 100svh;
+    }
+
+    h1 {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .poster {
+      display: grid;
+      justify-items: center;
+      gap: clamp(2.5rem, 9vh, 5.5rem);
+      width: min(90vw, 36rem);
+      padding: 1.25rem 0;
+    }
+
+    img {
+      display: block;
+      height: auto;
+    }
+
+    .heart { width: min(62%, 16rem); }
+
+    .details {
+      display: grid;
+      gap: clamp(.8rem, 2vh, 1.2rem);
+      width: 100%;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .when { width: 94%; }
+    .dress { width: 95%; }
+    .neon { width: 60%; margin: .15rem 0 0 20%; }
+    .note { width: 100%; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .waiting .details { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main aria-labelledby="title">
+    <h1 id="title">glow to bed · more details</h1>
+    <div class="poster">
+      <ul class="details" role="list">
+        <li><img class="when" src="../artwork/nye-lettering/deets-when.webp" width="900" height="102" alt="9pm, 3591 S 2000 E"
+                 data-stops="5 6.7 12 15.1 21.6 24.1 31.4 38.9 43.7 47.2 50.3 56.9 59.9 67.6 73.7 79.9 86.7 89.4 100"></li>
+        <li><img class="dress" src="../artwork/nye-lettering/deets-dress.webp" width="915" height="93" alt="wear pajamas, neon, or"
+                 data-stops="4.7 6 13.8 17.9 21.5 26.9 29.9 37.2 42.4 45 48.4 53.9 57.6 60.7 63.3 64.2 68.3 72.3 76.5 81.6 85 86.7 93.4 100">
+            <img class="neon" src="../artwork/nye-lettering/deets-neon.webp" width="615" height="117" alt="neon pajamas!"
+                 data-stops="9.1 18 24.6 33.2 37.4 48 55.4 60.2 67.3 77.9 85.7 94.5 100"></li>
+        <li><img class="note" src="../artwork/nye-lettering/deets-note.webp" width="980" height="106" alt="be safe, be cool, be hot"
+                 data-stops="4.1 5.8 12.2 16 18.7 25 29.1 33.6 37 40.8 42.1 46.2 50.5 52.7 57.7 60.5 63.8 66 71.2 73.1 79.9 84.4 85.9 91.2 96 100"></li>
+      </ul>
+      <img class="heart" src="../artwork/what-if-we-kithed.webp?v=eq" width="1491" height="1470"
+           alt="Two crayon dogs touch noses inside a pink heart above the words “what if we kithed”. A blue EQ signature sits beside the heart’s tip." fetchpriority="high">
+    </div>
+  </main>
+  <script>
+    const poster = document.querySelector('.poster');
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+
+    async function revealDetails() {
+      if (!motion.matches || !Element.prototype.animate) return;
+      const animations = [];
+      let skipped = false;
+
+      function finish() {
+        skipped = true;
+        poster.classList.remove('waiting');
+        animations.forEach(animation => animation.cancel());
+        motion.removeEventListener('change', finish);
+      }
+
+      poster.classList.add('waiting');
+      motion.addEventListener('change', finish);
+      const loadTimeout = setTimeout(finish, 6500);
+      try {
+        await Promise.all(Array.from(poster.querySelectorAll('img'), image => image.decode()));
+        clearTimeout(loadTimeout);
+        if (skipped) return;
+
+        // Start the pause once the drawing can actually be seen.
+        let delay = 750;
+        animations.push(poster.querySelector('.details').animate([{ opacity: 0 }, { opacity: 1 }], {
+          delay, duration: 260, fill: 'backwards'
+        }));
+
+        for (const line of poster.querySelectorAll('[data-stops]')) {
+          const stops = line.dataset.stops.split(' ').map(Number);
+          const frames = [0, ...stops].map(percent => ({
+            clipPath: 'inset(0 ' + (100 - percent) + '% 0 0)', easing: 'steps(1, end)'
+          }));
+          const duration = stops.length * 34;
+          animations.push(line.animate(frames, { delay, duration, fill: 'backwards' }));
+          delay += duration + 95;
+        }
+
+        poster.classList.remove('waiting');
+        await Promise.all(animations.map(animation => animation.finished));
+      } catch {
+        // The complete details remain readable if a scan or animation fails.
+      } finally {
+        clearTimeout(loadTimeout);
+        finish();
+      }
+    }
+
+    if (document.hidden) {
+      if (motion.matches && Element.prototype.animate) poster.classList.add('waiting');
+      document.addEventListener('visibilitychange', () => {
+        poster.classList.remove('waiting');
+        revealDetails();
+      }, { once: true });
+    } else {
+      revealDetails();
+    }
+  </script>
+</body>
+</html>

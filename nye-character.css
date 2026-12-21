@@ -1,0 +1,28 @@
+.character-stage {
+  position: relative;
+  aspect-ratio: 1289 / 657;
+}
+
+.character-stage > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.character-stage > canvas {
+  position: absolute;
+  left: calc(-100vw - 2px);
+  top: -8%;
+  width: calc(100% + 100vw + 4px);
+  height: 108%;
+  pointer-events: none;
+}
+
+.character-stage.is-walking > img {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .character-stage.is-walking > img { opacity: 1; }
+  .character-stage > canvas { display: none; }
+}

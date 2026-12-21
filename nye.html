@@ -3,11 +3,196 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>nye</title>
+  <meta name="theme-color" content="#180c19">
+  <title>glow to bed · new year's eve</title>
+  <script>
+    if (matchMedia('(prefers-reduced-motion: no-preference)').matches && Element.prototype.animate && window.AbortController) {
+      document.documentElement.classList.add('ink-pending');
+    }
+  </script>
+  <link rel="stylesheet" href="nye-character.css">
+  <script defer src="nye-character.js"></script>
+  <script defer src="nye-lettering.js" onerror="document.documentElement.classList.remove('ink-pending')"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      background: #180c19;
+      color: #f4eafa;
+      font: 1rem/1.4 ui-monospace, monospace;
+    }
+
+    body, h1, p {
+      margin: 0;
+    }
+
+    main {
+      --gutter: clamp(1.5rem, 6vw, 7rem);
+      min-height: 100svh;
+      display: grid;
+      overflow: clip;
+    }
+
+    .poster {
+      align-self: center;
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
+      align-items: center;
+      padding: 2rem var(--gutter);
+    }
+
+    header {
+      grid-area: 1 / 1;
+      align-self: end;
+    }
+
+    .poster img {
+      display: block;
+      height: auto;
+      max-width: 100%;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .ink-pending [data-intro-part]:not(.intro-shown) { opacity: 0; }
+      .ink-pending .more-link:not(.intro-shown) { pointer-events: none; }
+    }
+
+    .presenter {
+      width: clamp(11.5rem, 15.5vw, 16rem);
+      margin-bottom: clamp(1.3rem, 2.4vw, 2.7rem);
+    }
+
+    h1 {
+      width: min(89%, 42rem);
+      display: flex;
+      align-items: flex-end;
+      gap: 5%;
+    }
+
+    .glow {
+      width: 48%;
+      filter: drop-shadow(0 0 .12rem rgb(255 222 81 / 32%));
+    }
+
+    .to-bed {
+      width: 47%;
+      margin-bottom: 4.2%;
+    }
+
+    .figure {
+      z-index: 1;
+      grid-area: 1 / 2 / span 2;
+      width: 118%;
+      height: auto;
+      justify-self: center;
+      transform: translateY(6%);
+      pointer-events: none;
+    }
+
+    .info {
+      grid-area: 2 / 1;
+      align-self: start;
+      padding-top: clamp(1.5rem, 2.7vw, 3rem);
+    }
+
+    .subtitle, .details {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+    }
+
+    .subtitle {
+      width: min(100%, 21rem);
+    }
+
+    .subtitle img:first-child {
+      width: 49%;
+    }
+
+    .subtitle img:last-child {
+      width: 45%;
+    }
+
+    .details {
+      margin-top: clamp(1.05rem, 1.8vw, 2rem);
+      gap: clamp(1rem, 2vw, 1.65rem);
+    }
+
+    .details time {
+      width: min(38%, 7.2rem);
+    }
+
+    .date {
+      width: 100%;
+    }
+
+    .venue {
+      width: min(46%, 8.9rem);
+    }
+
+    .more-link {
+      display: grid;
+      align-items: center;
+      width: 7.8rem;
+      min-height: 44px;
+      margin-top: .5rem;
+    }
+
+    .more-link:focus-visible {
+      outline: 2px solid #f4eafa;
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 700px) {
+      .poster {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      h1 {
+        width: 100%;
+        max-width: 33rem;
+      }
+
+      .figure {
+        grid-area: 2 / 1;
+        width: min(108%, 37rem);
+        transform: none;
+        margin-top: .45rem;
+      }
+
+      .info {
+        grid-area: 3 / 1;
+      }
+    }
+  </style>
 </head>
 <body>
-  <h1>&lt;under construction&gt;</h1>
-  <h1>12.31.2026.</h1>
-  <h1>3591 basement.</h1>
+  <main>
+    <section class="poster" aria-labelledby="title">
+      <header>
+        <p><img class="presenter" data-intro-part src="artwork/nye-lettering/presenter.webp" width="820" height="93" alt="3591 presents"></p>
+        <h1 id="title" aria-label="glow to bed">
+          <img class="glow" data-intro-part src="artwork/nye-lettering/glow.webp" width="960" height="433" alt="glow" fetchpriority="high">
+          <img class="to-bed" data-intro-part src="artwork/nye-lettering/to-bed.webp" width="960" height="253" alt="to bed">
+        </h1>
+      </header>
+      <div class="figure character-stage" data-intro-part>
+        <img src="artwork/discodude-lilac.webp" width="1289" height="657"
+             alt="Crayon drawing of a smiling pale lilac face framed by purple mirror tiles, lounging in striped pajamas under three stars." fetchpriority="high">
+      </div>
+      <div class="info">
+        <p class="subtitle">
+          <img data-intro-part src="artwork/nye-lettering/subtitle-1.webp" width="820" height="130" alt="a neon pajama">
+          <img data-intro-part src="artwork/nye-lettering/subtitle-2.webp" width="820" height="174" alt="new year's eve">
+        </p>
+        <p class="details">
+          <time datetime="2026-12-31"><img class="date" data-intro-part src="artwork/nye-lettering/date.webp" width="600" height="112" alt="12.31.2026"></time>
+          <img class="venue" data-intro-part src="artwork/nye-lettering/venue.webp" width="740" height="141" alt="3591 basement">
+        </p>
+        <a class="more-link" data-intro-part href="nye/more-details.html"><img src="artwork/nye-lettering/more-details.webp" width="780" height="136" alt="more details"></a>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
