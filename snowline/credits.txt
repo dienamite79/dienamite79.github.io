@@ -1,6 +1,8 @@
 Snowline data and artwork
 
-Snow forecasts and archived model runs from Open-Meteo (https://open-meteo.com), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The app converts units, aggregates hourly weather and computes historical scores.
+Snow forecasts and archived model runs from Open-Meteo (https://open-meteo.com), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The app converts units, aggregates hourly weather, blends NOAA GFS, ECCC GEM, DWD ICON and ECMWF IFS when available, and computes historical scores.
+
+US grid snowfall comparison by the National Weather Service (https://api.weather.gov). Interval totals are prorated to hourly values.
 
 Historical station snowfall from NOAA GHCN-Daily (https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily).
 
