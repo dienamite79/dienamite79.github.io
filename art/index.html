@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#a19bfa">
+  <title>Slatt Paint · slattlake.city</title>
+  <link rel="icon" href="palette.svg">
+  <link rel="stylesheet" href="paint.css">
+  <script defer src="paint.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="palette.svg" width="32" height="32" alt="">
+      <h1><img src="title.svg" width="156" height="24" alt="Slatt Paint"></h1>
+      <div class="stripes"></div>
+      <button id="fullscreen" hidden aria-label="Full screen" aria-pressed="false" title="Full screen">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M1 1h6v2H3v4H1zm8 0h6v6h-2V3H9zM1 9h2v4h4v2H1zm12 0h2v6H9v-2h4z"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="workspace">
+      <canvas width="960" height="1280" aria-label="Drawing canvas, 3 to 4 portrait">
+        Draw here with a finger, pen or mouse.
+      </canvas>
+
+      <div class="colors" role="group" aria-label="Colors"></div>
+
+      <div class="tools" role="group" aria-label="Drawing tools">
+        <button id="pencil" title="Pencil" aria-label="Pencil" aria-pressed="true">
+          <img src="pencil.svg" width="28" height="28" alt="">
+        </button>
+        <button id="eraser" title="Eraser" aria-label="Eraser" aria-pressed="false">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M9 1h3v1h1v1h1v1h1v1h1v3h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h5v1H4v-1H3v-1H2v-1H1v-1H0V9h1V8h1V7h1V6h1V5h1V4h1V3h1V2h2z"/>
+            <path fill="#ff86b3" d="M9 2h3v1h1v1h1v1h1v3h-1v1h-1v1h-1v1h-1v-1h-1V9H9V8H8V7H7V6H6V5h1V4h1V3h1z"/>
+            <path fill="#ffcee9" d="M9 2h3v1H9v1H8v1H7v1H6V5h1V4h1V3h1z"/>
+            <path fill="#db568d" d="M14 5h1v3h-1v1h-1v1h-1v1h-1v-1h-1V9h1V8h1V7h1V6h1z"/>
+            <path fill="#fff" d="M5 6h1v1h1v1h1v1h1v1h1v1h1v1h-1v1H9v1H4v-1H3v-1H2v-1H1V9h1V8h1V7h2z"/>
+            <path fill="#b4aed9" d="M8 10h2v1h1v1h-1v1H9v1H4v-1h1v-1h1v-1h2z"/>
+          </svg>
+        </button>
+        <button id="undo" title="Undo" aria-label="Undo" disabled>
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path id="arrow" d="M5 2h2v3h5v1h2v2h1v4h-1v1h-2v1H7v-2h5v-1h1V9h-1V8h-1V7H7v3H5V9H4V8H3V7H2V6H1V5h1V4h1V3h2z"/>
+          </svg>
+        </button>
+        <button id="redo" title="Redo" aria-label="Redo" disabled>
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <use href="#arrow" transform="translate(16 0) scale(-1 1)"/>
+          </svg>
+        </button>
+        <button id="clear" title="Clear canvas" aria-label="Clear canvas" disabled>
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M6 1h4v1h1v1h4v2H1V3h4V2h1zM3 6h10v8h-1v1H4v-1H3z"/>
+            <path fill="#ffb6ce" d="M4 6h8v8H4z"/>
+            <path d="M6 7h1v6H6zm3 0h1v6H9z"/>
+          </svg>
+        </button>
+        <button id="save" title="Save PNG" aria-label="Save PNG">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M1 1h12v1h1v1h1v12H1z"/>
+            <path fill="#9984f7" d="M2 2h2v5h8V2h1v1h1v11h-1V9H3v5H2z"/>
+            <path fill="#eeeaff" d="M5 2h4v4H5zm-1 8h8v4H4z"/>
+            <path fill="#b6a1df" d="M6 11h4v1H6z"/>
+          </svg>
+          <img class="save-label" src="save.svg" width="46" height="14" alt="">
+        </button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
