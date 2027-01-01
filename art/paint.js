@@ -9,12 +9,12 @@ const clearButton = document.querySelector('#clear');
 const fullscreen = document.querySelector('#fullscreen');
 
 const colors = {
-  Black: '#141320', White: '#ffffff', Red: '#ff424e', Orange: '#ff8b2c',
+  Brown: '#ad6030', White: '#ffffff', Red: '#ff424e', Orange: '#ff8b2c',
   Yellow: '#ffdf34', Green: '#36d375', Cyan: '#2ad4ed', Blue: '#3772ff',
   Purple: '#9957ee', Pink: '#ff6dbe',
 };
 
-let ink = colors.Black;
+let ink = colors.Brown;
 let erasing = false;
 
 function selectTool(useEraser) {
