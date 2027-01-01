@@ -10,7 +10,8 @@ body {
   --buttons: 48px;
   --margin: 4vh;
   --frame: calc(2 * (var(--pad) + var(--edge)));
-  --bars: calc(var(--frame) + var(--title) + var(--swatches) + var(--buttons) + 2 * var(--gap));
+  --status: 22px;
+  --bars: calc(var(--frame) + var(--title) + var(--swatches) + var(--buttons) + 3 * var(--gap) + var(--status));
   --height: 100vh;
   margin: 0;
   min-height: var(--height);
@@ -77,8 +78,8 @@ button:focus-visible { outline: 3px solid #5c3dee; outline-offset: 2px; }
 button[hidden] { display: none; }
 button svg { fill: currentColor; width: 26px; height: 26px; }
 
-#fullscreen { width: 32px; height: 30px; margin-bottom: 2px; }
-#fullscreen svg { width: 18px; height: 18px; }
+header button { width: 32px; height: 30px; margin-bottom: 2px; }
+header button svg { width: 18px; height: 18px; }
 #fullscreen[aria-pressed=true] path {
   d: path("M1 5h4V1h2v6H1zm8-4h2v4h4v2H9zM1 9h6v6H5v-4H1zm8 0h6v2h-4v4H9z");
 }
@@ -90,7 +91,7 @@ button svg { fill: currentColor; width: 26px; height: 26px; }
   /* Reserve room for every control before fitting the 3:4 sheet. */
   grid-template-columns: min(600px, 100vw - var(--frame) - 24px,
     (var(--height) - var(--bars) - 2 * var(--margin)) * .75);
-  grid-template-rows: auto var(--swatches) var(--buttons);
+  grid-template-rows: auto var(--swatches) var(--buttons) var(--status);
 }
 
 canvas {
@@ -157,13 +158,22 @@ canvas.erasing { cursor: crosshair; }
   transform: translateY(2px);
 }
 
-#save {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
+#submit {
   background: #80ebc1;
   box-shadow: inset 2px 2px #ccffea, inset -3px -3px #56bcab, 0 2px var(--ink);
 }
+
+#submit svg { width: min(78%, 76px); height: auto; }
+#submit:disabled svg { opacity: .68; }
+#status {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font: bold 13px/1.12 Arial, sans-serif;
+  color: #4d407d;
+}
+#status[data-kind=error] { color: #921444; }
+#status[data-kind=ok] { color: #125943; }
 
 @media (hover: hover) {
   button:enabled:hover { filter: brightness(1.06); }
@@ -191,21 +201,23 @@ button:enabled:active {
   }
   header { gap: 7px; padding: 0 8px; }
   .tools { gap: 6px; }
-  .tools button :is(svg, img:not(.save-label)) { width: 22px; height: 22px; }
-  #save { gap: 4px; }
+  .tools button :is(svg, img) { width: 22px; height: 22px; }
+  #status { font-size: 12px; }
   .colors button::before { inset: 4px 2px; }
 }
 
 @media (max-width: 365px), (max-height: 610px) {
-  #save .save-label { display: none; }
-  .tools { grid-template-columns: repeat(6, 1fr); }
+  header { gap: 4px; }
+  h1 img { width: 124px; height: auto; }
+  .tools { gap: 4px; }
+  #status { font-size: 11px; }
 }
 
 /* Put tools beside the paper on phones held sideways. */
 @media (max-height: 580px) and (min-aspect-ratio: 1/1) {
   .workspace {
-    grid-template-columns: 48px min(100vw - 220px, (var(--height) - var(--frame) - var(--title) - 24px) * .75) 84px;
-    grid-template-rows: auto;
+    grid-template-columns: 70px min(100vw - 224px, (var(--height) - var(--frame) - var(--title) - var(--status) - 32px) * .75) 84px;
+    grid-template-rows: auto var(--status);
   }
   .tools {
     grid-area: 1 / 1;
@@ -217,4 +229,6 @@ button:enabled:active {
     grid-template-rows: repeat(5, 1fr);
   }
   .colors button::before { inset: 3px; }
+  #status { grid-column: 1 / -1; }
+  .tools button svg { max-height: 75%; }
 }

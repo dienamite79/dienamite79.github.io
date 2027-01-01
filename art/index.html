@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#a19bfa">
   <title>Slatt Paint · slattlake.city</title>
   <link rel="icon" href="palette.svg">
-  <link rel="stylesheet" href="paint.css">
-  <script defer src="paint.js"></script>
+  <link rel="stylesheet" href="paint.css?v=led1">
+  <script defer src="paint.js?v=led1"></script>
 </head>
 <body>
   <main>
@@ -15,6 +15,14 @@
       <img src="palette.svg" width="32" height="32" alt="">
       <h1><img src="title.svg" width="156" height="24" alt="Slatt Paint"></h1>
       <div class="stripes"></div>
+      <button id="save" title="Save PNG" aria-label="Save PNG">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M1 1h12v1h1v1h1v12H1z"/>
+          <path fill="#9984f7" d="M2 2h2v5h8V2h1v1h1v11h-1V9H3v5H2z"/>
+          <path fill="#eeeaff" d="M5 2h4v4H5zm-1 8h8v4H4z"/>
+          <path fill="#b6a1df" d="M6 11h4v1H6z"/>
+        </svg>
+      </button>
       <button id="fullscreen" hidden aria-label="Full screen" aria-pressed="false" title="Full screen">
         <svg viewBox="0 0 16 16" aria-hidden="true">
           <path d="M1 1h6v2H3v4H1zm8 0h6v6h-2V3H9zM1 9h2v4h4v2H1zm12 0h2v6H9v-2h4z"/>
@@ -60,16 +68,14 @@
             <path d="M6 7h1v6H6zm3 0h1v6H9z"/>
           </svg>
         </button>
-        <button id="save" title="Save PNG" aria-label="Save PNG">
-          <svg viewBox="0 0 16 16" aria-hidden="true">
-            <path d="M1 1h12v1h1v1h1v12H1z"/>
-            <path fill="#9984f7" d="M2 2h2v5h8V2h1v1h1v11h-1V9H3v5H2z"/>
-            <path fill="#eeeaff" d="M5 2h4v4H5zm-1 8h8v4H4z"/>
-            <path fill="#b6a1df" d="M6 11h4v1H6z"/>
+        <button id="submit" aria-label="Submit" title="Send to the LED screen for 30 seconds" disabled>
+          <svg viewBox="0 0 34 7" aria-hidden="true" shape-rendering="crispEdges" fill-rule="evenodd">
+            <path d="M1 0h4v1H2v2h2v1h1v2H4v1H0V6h3V4H1V3H0V1h1zM6 2h2v4h1V2h2v5H7V6H6zM12 0h2v2h2v1h1v3h-1v1h-4zm2 3v3h1V3zM18 2h7v1h1v4h-2V3h-1v4h-2V3h-1v4h-2zM27 0h2v1h-2zm0 2h2v5h-2zM31 0h2v2h1v1h-1v3h1v1h-2V6h-1V3h-1V2h1z"/>
           </svg>
-          <img class="save-label" src="save.svg" width="46" height="14" alt="">
+          <span hidden>Submit</span>
         </button>
       </div>
+      <output id="status" role="status" aria-live="polite">Your art goes on the LED screen for 30s</output>
     </div>
   </main>
 </body>
